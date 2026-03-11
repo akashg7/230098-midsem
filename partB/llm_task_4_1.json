@@ -1,0 +1,95 @@
+{
+  "student_metadata": {
+    "name": "AKASH G",
+    "roll_number": "230098",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "part": "Part B",
+    "task": "Task 4.1",
+    "submission_date": "2026-03-11"
+  },
+
+  "llm_tools_used": [
+    {
+      "tool_name": "ChatGPT",
+      "model": "GPT-5",
+      "provider": "OpenAI"
+    }
+  ],
+
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2026-03-11",
+      "tool_name": "ChatGPT",
+      "model": "GPT-5",
+      "task_tag": "Task 4.1",
+      "purpose": "Understanding how to structure the overall report",
+      "prompt": "What are the standard sections for an ML paper reproduction report, specifically for a learning-to-rank paper like Sculley's SPD?",
+      "llm_response_used": "Partially",
+      "code_used_verbatim": false,
+      "student_modification": "Adapted the suggested structure to strictly match the Mid-Semester Part B report requirements (Paper Summary, Reproduction Results, Ablation, Failure Mode, Reflection).",
+      "how_it_helped": "Provided a solid outline demonstrating how to logically flow from the paper's theoretical claims to experimental verification across toy datasets.",
+      "student_verification": "Cross-checked the proposed structure with the official MidSem_PartB.pdf instructions.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 2,
+      "date": "2026-03-11",
+      "tool_name": "ChatGPT",
+      "model": "GPT-5",
+      "task_tag": "Task 4.1",
+      "purpose": "Synthesizing the reflection section",
+      "prompt": "How should I format the 'Reflection' section of my report to properly highlight the challenges I faced while implementing the GetRandomPair stochastic sampling method?",
+      "llm_response_used": "Partially",
+      "code_used_verbatim": false,
+      "student_modification": "Rewrote the reflections in my own words, specifically detailing my actual debugging experience with the Pegasos projection step and the complexities of query-level sampling.",
+      "how_it_helped": "Helped categorize my thoughts into Challenges, Limitations of the Reproduction, and Future Improvements.",
+      "student_verification": "Ensured that all listed challenges were actually encountered by me during Task 2 and Task 3.",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 3,
+      "date": "2026-03-11",
+      "tool_name": "ChatGPT",
+      "model": "GPT-5",
+      "task_tag": "Task 4.1",
+      "purpose": "Formatting results comparison",
+      "prompt": "What is the best way to present a comparison between my synthetic dataset NDCG results and the paper's original LETOR dataset results in a markdown report?",
+      "llm_response_used": "Partially",
+      "code_used_verbatim": false,
+      "student_modification": "Created my own markdown tables and populated them with my actual computed values. Added an explicit explanation that the higher NDCG is due to the synthetic data perfectly matching the linearity assumption.",
+      "how_it_helped": "Suggested using comparison tables side-by-side with bulleted qualitative explanations rather than just dumping numbers.",
+      "student_verification": "Verified the numbers against my outputs in task_2_3.ipynb and task_3_1.ipynb.",
+      "confidence_level": 5
+    }
+  ],
+
+  "top_5_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 1,
+      "prompt": "What are the standard sections for an ML paper reproduction report, specifically for a learning-to-rank paper like Sculley's SPD?",
+      "why_important": "Helped establish a clear, professional backbone for the Task 4.1 compiled report."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 2,
+      "prompt": "How should I format the 'Reflection' section of my report to properly highlight the challenges I faced?",
+      "why_important": "Helped structure the subjective reflection part into a readable format (Challenges, Limitations, Future work)."
+    },
+    {
+      "rank": 3,
+      "interaction_id": 3,
+      "prompt": "What is the best way to present a comparison between my synthetic dataset NDCG results and the paper's original LETOR dataset results?",
+      "why_important": "Improved the visual readability of the final report by suggesting comparison tables."
+    }
+  ],
+
+  "student_declaration": {
+    "statement": "I declare that this JSON file contains a complete and honest record of my LLM usage for Task 4.1 (Report Generation) of Part B.",
+    "understanding_acknowledged": true,
+    "signature": "AKASH G",
+    "date": "2026-03-11"
+  }
+}

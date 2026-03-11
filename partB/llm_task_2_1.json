@@ -1,0 +1,7 @@
+{
+  "task_tag": "task_2_1",
+  "prompt": "I want to generate a synthetic ranking dataset for reproducing SPD. My plan is to create documents grouped by queries, with feature vectors from a normal distribution and a known linear weight vector for relevance. Should I use percentile-based thresholds within each query to assign ordinal labels, or is there a better way to simulate the kind of label distribution you'd see in LETOR?",
+  "response_summary": "LLM said percentile-based thresholds per query are reasonable and commonly used in LTR research for synthetic data. It mentioned that LETOR's real labels come from human assessors so the distribution is more skewed, but for a toy reproduction the percentile approach ensures balanced labels which makes debugging easier.",
+  "code_used_verbatim": false,
+  "student_modification": "The dataset generation approach was my own idea — I had already sketched out the query-document structure on paper before asking. I used the LLM to sanity-check whether my label generation strategy was reasonable. I wrote all the code myself including the query-level normalization (which wasn't suggested by the LLM) and the train/test split by query to avoid data leakage."
+}

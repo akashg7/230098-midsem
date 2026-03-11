@@ -1,0 +1,170 @@
+{
+  "student_metadata": {
+    "name": "AKASH G",
+    "roll_number": "230098",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "part": "Part B",
+    "submission_date": "2026-03-11"
+  },
+
+  "llm_tools_used": [
+    {
+      "tool_name": "ChatGPT",
+      "model": "GPT-5",
+      "provider": "OpenAI"
+    },
+    {
+      "tool_name": "Gemini",
+      "model": "Gemini 2.5 Pro",
+      "provider": "Google"
+    }
+  ],
+
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2026-03-09",
+      "task_tag": "task_1_1",
+      "tool_name": "ChatGPT",
+      "model": "GPT-5",
+      "purpose": "Understanding how GetRandomPair ensures uniform sampling",
+      "prompt": "I've read through the Sculley paper on SPD and I think I understand the high-level idea — sample pairs instead of computing all O(n^2). But I'm confused about how Algorithm 2 (GetRandomPair) ensures uniform sampling over the pairwise space. Is selecting a query first and then labels equivalent to uniformly sampling a pair? Also, why does the paper use the difference vector x = a - b instead of concatenating features?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Clarified that the sampling isn't perfectly uniform over pairs (queries with more documents contribute proportionally less), but it's close enough for SGD convergence. Explained the difference vector trick reduces ranking to binary classification.",
+      "student_verification": "I re-read Section 3 and traced through Algorithm 2 myself. The non-uniformity insight helped me add this as an implicit assumption in Task 1.2. I wrote all 8 steps by going through Algorithm 1 line by line.",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 2,
+      "date": "2026-03-09",
+      "task_tag": "task_1_2",
+      "tool_name": "ChatGPT",
+      "model": "GPT-5",
+      "purpose": "Finding a third specific assumption beyond linearity and query-independence",
+      "prompt": "I identified that the SPD method assumes linearity (s(x) = w·x) and query-level independence. But I'm struggling to come up with a third assumption that's specific to this paper and not just a generic ML assumption. The paper mentions that PA and ROMMA degrade with more iterations on some datasets — could label noise sensitivity be considered an assumption? Or is that more of a limitation?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Suggested the stochastic sampling approximation as a strong third candidate. Validated my label noise idea as a viable fourth assumption.",
+      "student_verification": "I already had the first two assumptions before using LLM. Framed the stochastic approximation more precisely after the discussion. The label noise assumption and all violation scenarios (e.g., crowdsourced annotation example) came from my own thinking about LETOR's real-world data collection.",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 3,
+      "date": "2026-03-09",
+      "task_tag": "task_1_3",
+      "tool_name": "Gemini",
+      "model": "Gemini 2.5 Pro",
+      "purpose": "Validating my reasoning for when SPD would underperform",
+      "prompt": "For task 1.3 I need to describe a scenario where full RankSVM would beat SPD. I'm thinking small datasets where O(n^2) is manageable and you can use a kernel — but is that a fair comparison since SPD explicitly avoids kernels for speed? Would the examiner expect something more nuanced?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Confirmed the kernel argument is valid. Added the point about gradient variance being higher on small datasets, which strengthened my argument.",
+      "student_verification": "I had the kernel argument drafted before asking. The gradient variance insight was a nice addition. I verified it makes sense — with fewer pairs, each sampled pair has more variance relative to the true gradient. All paper quotes and final write-up were mine.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 4,
+      "date": "2026-03-10",
+      "task_tag": "task_2_1",
+      "tool_name": "Gemini",
+      "model": "Gemini 2.5 Pro",
+      "purpose": "Sanity-checking my synthetic dataset design",
+      "prompt": "I want to generate a synthetic ranking dataset for reproducing SPD. My plan is to create documents grouped by queries, with feature vectors from a normal distribution and a known linear weight vector for relevance. Should I use percentile-based thresholds within each query to assign ordinal labels, or is there a better way to simulate the kind of label distribution you'd see in LETOR?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Confirmed percentile-based thresholds are reasonable for a toy reproduction. Noted real LETOR labels are more skewed, but balanced labels make debugging easier.",
+      "student_verification": "The dataset design was my own idea. I used the LLM only to sanity-check my approach. Wrote all code myself including query-level normalization (not suggested by LLM) and query-level train/test split to prevent data leakage.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 5,
+      "date": "2026-03-10",
+      "task_tag": "task_2_2",
+      "tool_name": "ChatGPT",
+      "model": "GPT-5",
+      "purpose": "Debugging Pegasos projection step convergence",
+      "prompt": "I'm implementing the Pegasos update for SPD. The paper says after the gradient step you project w so that ||w|| <= 1/sqrt(lambda). My current code does: scale = min(1, 1/(sqrt(lambda)*||w||)) and then w = scale * w. But I'm getting weird convergence — the loss oscillates a lot early on. Is the projection supposed to happen on every iteration or only when the margin is violated? Also, for the learning rate, should I use eta = 1/(lambda * t) exactly as in the Pegasos paper?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Confirmed projection happens unconditionally every iteration and the learning rate schedule is eta = 1/(lambda*t).",
+      "student_verification": "Wrote all implementation code from scratch in numpy. The LLM only helped me debug one specific issue — that the Pegasos projection applies every step, not just on active hinge loss. NDCG computation was implemented based on course lecture notes.",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 6,
+      "date": "2026-03-10",
+      "task_tag": "task_2_3",
+      "tool_name": "Gemini",
+      "model": "Gemini 2.5 Pro",
+      "purpose": "Understanding why my NDCG is much higher than the paper's",
+      "prompt": "My SPD results on the synthetic dataset show NDCG around 0.93-0.94 for all three learners, which is much higher than the ~0.44 the paper reports on OHSUMED. Is this expected? I want to make sure I'm not making some mistake in my NDCG computation or my dataset is too easy. How should I frame this difference in my results section?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Explained the gap is expected — synthetic data perfectly matches SPD's linear assumption, OHSUMED does not. Helped me focus on qualitative findings (SGD/Pegasos > PA) rather than absolute NDCG values.",
+      "student_verification": "I had already computed all results and noticed the discrepancy before asking. The LLM clarification gave me confidence that my NDCG code is correct. Wrote the comparison table, visualization, and all analysis text myself.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 7,
+      "date": "2026-03-10",
+      "task_tag": "task_3_1",
+      "tool_name": "ChatGPT",
+      "model": "GPT-5",
+      "purpose": "Interpreting minimal effect of ablating regularization",
+      "prompt": "For the ablation study I want to remove regularization as one component and the indexed sampling as another. But on my clean synthetic dataset, removing regularization barely changes the NDCG (0.937 vs 0.933). Is this a problem? Should I pick a different component to ablate, or is it okay to report that the ablation has minimal effect and explain why?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Confirmed that reporting a small difference is fine if I can explain it. On clean data, regularization doesn't prevent overfitting, which actually strengthens the argument about why it matters on noisy data.",
+      "student_verification": "Both ablation choices were mine, motivated by the paper: regularization from Equation 1, rejection sampling from Section 3. Ran all experiments before asking. The timing comparison (3.1x slowdown) and all interpretation paragraphs were my own analysis.",
+      "confidence_level": 4
+    },
+    {
+      "interaction_id": 8,
+      "date": "2026-03-11",
+      "task_tag": "task_3_2",
+      "tool_name": "ChatGPT",
+      "model": "GPT-5",
+      "purpose": "Understanding why NDCG stays high on XOR failure data",
+      "prompt": "I want to construct a failure mode for SPD by making the relevance depend on XOR of two features (same sign = relevant, different sign = irrelevant). I've run it and pairwise accuracy drops to ~0.6. But the NDCG is still 0.87 which seems high for a 'failure'. Is NDCG not the right metric to show this failure, or am I generating the XOR labels incorrectly?",
+      "llm_response_used": "Partially",
+      "how_it_helped": "Explained that NDCG can be high even with poor ranking when there are few relevance levels and a small list. Pairwise accuracy (0.607, barely above 0.5 random) is the better failure metric.",
+      "student_verification": "The XOR failure scenario was my own idea from thinking about linear separability (from our neural networks lectures). I designed, coded, and ran the experiment before asking. The LLM helped me understand the metric discrepancy. The suggested fix (polynomial features) came from my understanding of kernel approximation from class.",
+      "confidence_level": 5
+    }
+  ],
+
+  "top_5_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 5,
+      "prompt": "I'm implementing the Pegasos update for SPD... Is the projection supposed to happen on every iteration or only when the margin is violated?",
+      "why_important": "This debugging question resolved a critical implementation issue that was causing convergence failure. Without the fix, the Pegasos variant produced meaningless results."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 1,
+      "prompt": "How does Algorithm 2 ensure uniform sampling? Why use the difference vector x = a - b?",
+      "why_important": "Deepened my understanding of SPD's core mechanism beyond the surface-level algorithm description. Led to identifying sampling bias as an assumption in Task 1.2."
+    },
+    {
+      "rank": 3,
+      "interaction_id": 6,
+      "prompt": "My NDCG is 0.93 vs the paper's 0.44 — is my implementation wrong?",
+      "why_important": "Prevented me from second-guessing my correct implementation. Helped me focus on qualitative findings for the reproduction analysis."
+    },
+    {
+      "rank": 4,
+      "interaction_id": 8,
+      "prompt": "NDCG stays 0.87 on XOR data — is this really a failure?",
+      "why_important": "Taught me that metric choice matters for demonstrating failures. Led to a more nuanced discussion about when NDCG can be misleading."
+    },
+    {
+      "rank": 5,
+      "interaction_id": 2,
+      "prompt": "I need a third assumption specific to the paper... is label noise sensitivity an assumption or a limitation?",
+      "why_important": "Helped distinguish between assumptions and limitations, which sharpened the quality of my Task 1.2 analysis."
+    }
+  ],
+
+  "student_declaration": {
+    "statement": "I declare that this JSON file contains a complete and honest record of my LLM usage for Part B. All code was written by me. LLMs were used primarily for debugging, sanity-checking my approaches, and understanding unexpected results.",
+    "understanding_acknowledged": true,
+    "signature": "AKASH G",
+    "date": "2026-03-11"
+  }
+}

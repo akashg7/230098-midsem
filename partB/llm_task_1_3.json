@@ -1,0 +1,7 @@
+{
+  "task_tag": "task_1_3",
+  "prompt": "For task 1.3 I need to describe a scenario where full RankSVM would beat SPD. I'm thinking small datasets where O(n^2) is manageable and you can use a kernel — but is that a fair comparison since SPD explicitly avoids kernels for speed? Would the examiner expect something more nuanced?",
+  "response_summary": "LLM confirmed that the small-dataset-with-kernel scenario is valid and commonly cited. It suggested also mentioning that on small data, the stochastic gradient estimates have higher variance relative to exact optimization, which compounds the issue.",
+  "code_used_verbatim": false,
+  "student_modification": "I already had the kernel argument drafted before asking. The LLM's point about gradient variance on small datasets was useful — I incorporated that as a secondary reason. The specific quote from Section 4 about 'primal feature space' and the full reasoning about when scalability becomes irrelevant were my own analysis."
+}

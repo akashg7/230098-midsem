@@ -1,0 +1,7 @@
+{
+  "task_tag": "task_3_1",
+  "prompt": "For the ablation study I want to remove regularization as one component and the indexed sampling as another. But on my clean synthetic dataset, removing regularization barely changes the NDCG (0.937 vs 0.933). Is this a problem? Should I pick a different component to ablate, or is it okay to report that the ablation has minimal effect and explain why?",
+  "response_summary": "LLM said it's perfectly fine to report minimal difference if you can explain it — the clean dataset means regularization isn't needed to prevent overfitting. This actually makes a stronger argument because it shows you understand WHY regularization matters (noisy data) even when your clean data doesn't demonstrate it.",
+  "code_used_verbatim": false,
+  "student_modification": "Both ablation ideas were mine. I chose regularization because it's in the RankSVM objective, and rejection sampling because the paper describes both approaches in Section 3. I implemented both ablated versions and ran the experiments before asking the LLM about the small effect size. The timing comparison (3.1x slowdown for rejection sampling) and all interpretation paragraphs were written by me."
+}

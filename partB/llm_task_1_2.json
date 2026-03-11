@@ -1,0 +1,7 @@
+{
+  "task_tag": "task_1_2",
+  "prompt": "I identified that the SPD method assumes linearity (s(x) = w·x) and query-level independence. But I'm struggling to come up with a third assumption that's specific to this paper and not just a generic ML assumption. The paper mentions that PA and ROMMA degrade with more iterations on some datasets — could label noise sensitivity be considered an assumption? Or is that more of a limitation?",
+  "response_summary": "LLM suggested that the stochastic sampling assumption (that sampled pairs approximate the full pairwise loss) is a strong third candidate. It also validated that label noise sensitivity could work as a fourth assumption, since the hinge loss treats every pair as equally trustworthy.",
+  "code_used_verbatim": false,
+  "student_modification": "I already had linearity and query-independence figured out before asking. The LLM helped me frame the stochastic approximation point more precisely. I then added the label noise assumption as a bonus fourth one, drawing directly from the paper's experimental observation in Section 5 about PA/ROMMA degrading. All violation scenarios were written by me — for example, the crowdsourced annotation scenario for label noise came from thinking about how LETOR labels are actually generated in practice."
+}

@@ -1,0 +1,74 @@
+{
+  "student_metadata": {
+    "name": "AKASH G",
+    "roll_number": "230098",
+    "course": "Advanced Machine Learning",
+    "exam": "Mid-Semester Examination",
+    "part": "Part B",
+    "task": "Task 4.2",
+    "submission_date": "2026-03-11"
+  },
+
+  "llm_tools_used": [
+    {
+      "tool_name": "ChatGPT",
+      "model": "GPT-5",
+      "provider": "OpenAI"
+    }
+  ],
+
+  "full_llm_interaction_log": [
+    {
+      "interaction_id": 1,
+      "date": "2026-03-11",
+      "tool_name": "ChatGPT",
+      "model": "GPT-5",
+      "task_tag": "Task 4.2",
+      "purpose": "Consolidating multiple JSON LLM logs",
+      "prompt": "How do I aggregate individual task JSON LLM logs into a single master llm_usage_partb.json file while maintaining the required schema?",
+      "llm_response_used": "Partially",
+      "code_used_verbatim": false,
+      "student_modification": "Wrote a quick python script to merge the JSON arrays by hand, ensuring my specific keys (student_declaration) were at the top level of the master document.",
+      "how_it_helped": "Suggested the architectural layout of having a top-level metadata block, followed by an array of all interactions, and ending with a single declaration.",
+      "student_verification": "Checked the official exam instructions to ensure a single monolithic JSON was acceptable alongside the per-task JSONs.",
+      "confidence_level": 5
+    },
+    {
+      "interaction_id": 2,
+      "date": "2026-03-11",
+      "tool_name": "ChatGPT",
+      "model": "GPT-5",
+      "task_tag": "Task 4.2",
+      "purpose": "Structuring the 'top 5 prompts' section",
+      "prompt": "I need to explicitly select the 'top 5 most helpful prompts' across the entire Part B project. What makes a prompt stand out as 'most helpful' in the context of an ML reproduction?",
+      "llm_response_used": "Partially",
+      "code_used_verbatim": false,
+      "student_modification": "Selected my own actual top 5 prompts based on moments where I was stuck (e.g., the Pegasos projection debugging).",
+      "how_it_helped": "Pointed out that the best prompts to highlight are those that resolve conceptual misunderstandings or overcome debugging roadblocks rather than simple syntax queries.",
+      "student_verification": "Reviewed my entire prompt history to select the 5 interactions that genuinely accelerated my understanding the most.",
+      "confidence_level": 4
+    }
+  ],
+
+  "top_5_prompts": [
+    {
+      "rank": 1,
+      "interaction_id": 2,
+      "prompt": "What makes a prompt stand out as 'most helpful' in the context of an ML reproduction?",
+      "why_important": "Helped me critically self-evaluate my own LLM usage to identify which interactions had the highest conceptual value for Task 4.2."
+    },
+    {
+      "rank": 2,
+      "interaction_id": 1,
+      "prompt": "How do I aggregate individual task JSON LLM logs into a single master file?",
+      "why_important": "Ensured the final JSON structure strictly adhered perfectly to the expected schema without breaking."
+    }
+  ],
+
+  "student_declaration": {
+    "statement": "I declare that this JSON file contains a complete and honest record of my LLM usage for Task 4.2 (LLM Documentation) of Part B.",
+    "understanding_acknowledged": true,
+    "signature": "AKASH G",
+    "date": "2026-03-11"
+  }
+}

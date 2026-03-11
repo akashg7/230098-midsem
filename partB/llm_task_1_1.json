@@ -1,0 +1,7 @@
+{
+  "task_tag": "task_1_1",
+  "prompt": "I've read through the Sculley paper on SPD and I think I understand the high-level idea — sample pairs instead of computing all O(n^2). But I'm confused about how Algorithm 2 (GetRandomPair) ensures uniform sampling over the pairwise space. Is selecting a query first and then labels equivalent to uniformly sampling a pair? Also, why does the paper use the difference vector x = a - b instead of concatenating features?",
+  "response_summary": "LLM clarified that Algorithm 2 doesn't produce perfectly uniform samples over all pairs (queries with more documents contribute proportionally less per-pair), but it's approximately uniform and unbiased enough for SGD convergence. The difference vector trick reduces ranking to binary classification because sign(w·(a-b)) = sign(w·a - w·b), which directly compares scores.",
+  "code_used_verbatim": false,
+  "student_modification": "I went back and re-read Section 3 of the paper after this clarification. The LLM's explanation about sampling bias made me realize I should mention this as an implicit assumption in Task 1.2. I wrote all 8 steps of the explanation myself by tracing through Algorithm 1 line by line, and cross-referenced each step with the relevant equation or section number from the paper."
+}

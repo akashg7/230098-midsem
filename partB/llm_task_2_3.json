@@ -1,0 +1,7 @@
+{
+  "task_tag": "task_2_3",
+  "prompt": "My SPD results on the synthetic dataset show NDCG around 0.93-0.94 for all three learners, which is much higher than the ~0.44 the paper reports on OHSUMED. Is this expected? I want to make sure I'm not making some mistake in my NDCG computation or my dataset is too easy. How should I frame this difference in my results section?",
+  "response_summary": "LLM explained that higher NDCG on synthetic data is expected since the synthetic data has a perfectly linear relevance function matching SPD's assumption, while OHSUMED has noise, missing features, and non-linear patterns. It's not a bug in the NDCG code. The key qualitative findings (similar performance across SGD/Pegasos, slightly worse PA) are what matter for reproduction.",
+  "code_used_verbatim": false,
+  "student_modification": "I had already computed all the results and noticed the discrepancy before asking. The LLM helped me understand that the gap is expected, which I then wrote up in my own words in the comparison table. The visualization code (convergence plot + bar chart) was entirely my own. I also added the reproducibility checklist based on the exam instructions without any LLM help."
+}

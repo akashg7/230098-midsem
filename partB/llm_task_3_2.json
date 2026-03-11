@@ -1,0 +1,7 @@
+{
+  "task_tag": "task_3_2",
+  "prompt": "I want to construct a failure mode for SPD by making the relevance depend on XOR of two features (same sign = relevant, different sign = irrelevant). I've run it and pairwise accuracy drops to ~0.6. But the NDCG is still 0.87 which seems high for a 'failure'. Is NDCG not the right metric to show this failure, or am I generating the XOR labels incorrectly?",
+  "response_summary": "LLM explained that NDCG can be misleadingly high when there are only 2 relevance levels and the dataset is small — even random rankings can get decent NDCG in this setting. Pairwise accuracy (0.607, barely above random at 0.5) is the better metric to demonstrate the failure. It also suggested checking my label generation since with XOR I should have label 0 and label 2 but almost no label 1.",
+  "code_used_verbatim": false,
+  "student_modification": "The XOR failure scenario was entirely my idea from thinking about what a linear model fundamentally cannot represent — I remembered XOR from our neural networks lecture. I designed and coded the failure dataset myself. The LLM helped me interpret why NDCG stayed high despite clear failure in pairwise accuracy, which I then explained in the notebook. The suggested fix (polynomial feature expansion) came from my understanding of kernel methods from the course."
+}
